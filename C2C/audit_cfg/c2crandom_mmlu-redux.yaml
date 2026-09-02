@@ -1,0 +1,21 @@
+model:
+  model_name: Rosetta
+  rosetta_config:
+    base_model: Qwen/Qwen3-0.6B
+    teacher_model: Qwen/Qwen2.5-0.5B-Instruct
+    is_do_alignment: false
+    alignment_strategy: "longest"
+    checkpoints_dir: ./random_fuser_general/final
+  generation_config:
+    do_sample: false
+    max_new_tokens: 512
+output:
+  output_dir: audit_out/c2crandom_mmlu-redux
+eval:
+  dataset: mmlu-redux
+  gpu_ids: [8]
+  answer_method: logits
+  use_cot: false
+  use_template: true
+  sample_interval: 1
+  math_grading_method: "comprehensive"

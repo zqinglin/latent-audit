@@ -1,0 +1,16 @@
+model:
+  model_name: Qwen/Qwen3-8B
+  generation_config:
+    do_sample: false
+    max_new_tokens: 1024
+output:
+  output_dir: audit_out/base8b_mmlu
+eval:
+  dataset: gsm8k
+  gpu_ids:
+  - 1
+  answer_method: generate
+  use_cot: false
+  use_template: true
+  sample_interval: 1
+  math_grading_method: comprehensive

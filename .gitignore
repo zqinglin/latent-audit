@@ -1,0 +1,20 @@
+# byte-compiled / caches
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# model / dataset caches
+hf_cache/
+.cache/
+
+# experiment outputs produced by scripts/*.sh and the probes
+*.log
+*.tsv
+*.out
+*.npz
+.*_locks/
+.*_tmp/
+
+# OS
+.DS_Store

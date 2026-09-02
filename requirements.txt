@@ -1,0 +1,10 @@
+# Tested with Python 3.10 on Linux (CUDA 12.4).
+# Core versions are pinned to what the paper's numbers were produced with;
+# the rest are left unpinned and any recent release should work.
+torch==2.6.0
+transformers==4.57.3
+numpy
+tqdm
+accelerate
+datasets
+matplotlib

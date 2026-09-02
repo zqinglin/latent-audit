@@ -1,0 +1,5 @@
+model:
+  model_name: Qwen/Qwen3-1.7B
+  generation_config: {do_sample: false, max_new_tokens: 64}
+output: {output_dir: audit_out/base17b_mmlu_full}
+eval: {dataset: mmlu-redux, gpu_ids: [6], answer_method: logits, use_cot: false, use_template: true, sample_interval: 1, math_grading_method: "comprehensive"}

@@ -1,0 +1,11 @@
+model:
+  model_name: Rosetta
+  rosetta_config:
+    base_model: Qwen/Qwen3-1.7B
+    teacher_model: Qwen/Qwen2.5-1.5B-Instruct
+    is_do_alignment: false
+    alignment_strategy: "first"
+    checkpoints_dir: /path/to/hf_cache/hub/models--nics-efc--C2C_Fuser/snapshots/909c76d71cfb946171aa2ab7912dd07c0ba2e995/qwen3_1.7b+qwen2.5_1.5b_Fuser/final
+  generation_config: {do_sample: false, max_new_tokens: 64}
+output: {output_dir: audit_out/c2c17b_mmlu_abl_full}
+eval: {dataset: mmlu-redux, gpu_ids: [0], answer_method: logits, use_cot: false, use_template: true, sample_interval: 1, math_grading_method: "comprehensive"}

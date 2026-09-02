@@ -1,0 +1,35 @@
+This repository audits four latent multi-agent communication systems. Each is a
+fork of the corresponding upstream project plus the diagnostic code we added for
+this submission. Model weights, datasets, and run outputs are not redistributed.
+
+Upstream projects and licenses
+------------------------------
+* LatentMAS/ — LatentMAS (Zou et al., 2025), Apache License 2.0.
+    Base framework: models.py, run.py, prompts.py, data.py, utils.py, methods/*.
+    Retains upstream LatentMAS/README.md and LatentMAS/LICENSE.
+* SDE/ — state-delta encoding, Apache License 2.0.
+    Retains upstream SDE/README.md and SDE/LICENSE. The SDE method lives in SDE/src/.
+* C2C/ — cache-to-cache ("rosetta"), Apache License 2.0.
+    Retains upstream C2C/README.md and C2C/LICENSE. The package lives in C2C/rosetta/.
+* Cipher/ — embedding-level debate (Pham et al., 2024). The upstream repository
+    ships no license file, so its source is NOT redistributed here; Cipher/ contains
+    only the probe we added, to be dropped into a clone of the upstream repo.
+
+Code added by us (released under Apache License 2.0)
+----------------------------------------------------
+* LCU/lcu.py: the model-agnostic core of the diagnostic (Algorithm 1) -- the three
+  probe-score helpers and the inert/fragile/useful verdict -- plus LCU/README.md,
+  which maps each probe to its per-system implementation, and LCU/extra/ (exploratory
+  diagnostics not reported in the paper).
+* The three LCU probes: causal ablation (run.py --ablate_channel/--shuffle_channel,
+  shuffle_ctrl.py), decodability (e2_decode*.py, ac_e2_decode.py, lex_sem.py,
+  kv_probe.py, diag_rep.py, sde_lcu_probe.py, cipher_lcu_probe.py), and attention
+  utilization (e3_attention*.py, e3_attn*.py, attn_probe.py).
+* The equal-compute self-consistency control (exp_a_majk.py).
+* The cross-model transfer probe (e4_crossmodel_probe.py, ac_xmodel.py, ac_run.py,
+  ds_perstep.py).
+* Audit drivers and configs: LatentMAS/scripts/* wrappers, SDE/*.sh and the SDE
+  channel-utility sweep, C2C/audit_cfg/*, C2C/patch_think.py, C2C/mk_random_proj.py.
+
+This code has been anonymized for double-blind review: author names, affiliations,
+absolute paths, host names, and version-control history have been removed.

@@ -1,0 +1,5 @@
+{
+    "Qwen/Qwen2.5-7B-Instruct": "22",
+    "meta-llama/Llama-3.1-8B-Instruct": "17,20",
+    "Qwen/Qwen2.5-14B-Instruct": "21,23,33"
+}

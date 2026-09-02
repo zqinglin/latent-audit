@@ -1,0 +1,5 @@
+__pycache__/
+output/
+wikidpr_retrieval/
+trajs/
+run.py
