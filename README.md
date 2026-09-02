@@ -1,28 +1,45 @@
-# Latent Channel Utility (LCU): a diagnostic for latent multi-agent communication
+# Latent communication in multi-agent LLMs: a reproducible audit
 
-Anonymous supplementary code for our AAAI-2027 submission. It reproduces the
-empirical audit of latent agent-to-agent communication and the three-probe
-**Latent Channel Utility (LCU)** diagnostic:
+Multi-agent LLM systems increasingly let agents exchange information through
+*latent* channels — hidden states, KV-caches, or embeddings — instead of natural
+language, on the promise that this is a lossless and more efficient form of
+collaboration. This repository asks whether those latent channels actually carry
+useful information, and releases the code and diagnostics behind what we found.
+
+## What we find
+
+- **Training-free latent channels are largely inert.** The receiving agent's
+  answer barely changes when the channel is ablated, the transmitted content is
+  near-constant across different questions, and the receiver puts little
+  attention on the channel positions. Latent multi-agent systems end up behaving
+  like an expensive single agent — *lossless, but meaningless*.
+- **Trained channels help only narrowly.** Learned cache fusion can move real
+  information, but the benefit is task-dependent and fragile: it helps
+  knowledge-style tasks, hurts multi-step reasoning, and fades as the base model
+  gets stronger.
+- **Text still buys the gains latent methods claim.** Plain natural-language
+  communication yields genuine accuracy on hard tasks (at a compute cost), so the
+  gap is not closed by going latent.
+
+## What's in this repository
+
+Code to reproduce the audit across four published latent-communication systems
+— LatentMAS, SDE, Cipher, and C2C — together with the **Latent Channel Utility
+(LCU)** diagnostic, a small three-probe harness that turns the findings above
+into per-system numbers:
 
 1. **Causal ablation** — does the receiver's output depend on the channel? (`Δ = acc_on − acc_off`)
 2. **Decodability** — do the channel contents depend on the question? (latent→text retrieval / cross-question cosine)
 3. **Attention utilization** — does the receiver attend to the channel positions?
 
-> This release is anonymized for double-blind review: author names, affiliations,
-> absolute paths, host names, and version-control history have been removed.
-
-## The LCU diagnostic — start here
-
-`LCU/` is the front door. `LCU/lcu.py` is the **model-agnostic core** of
-Algorithm 1 — the three probe scores plus the inert / fragile / useful verdict —
-and it runs on its own (`python LCU/lcu.py` reproduces the taxonomy from the
-paper's numbers). `LCU/README.md` maps each probe to its per-system
-implementation. The four systems below provide the concrete instrumentation that
-produces the scores `lcu.py` consumes.
+`LCU/lcu.py` is the model-agnostic core (the three probe scores plus the
+inert / fragile / useful verdict) and runs on its own; `LCU/README.md` maps each
+probe to its per-system implementation. The four systems below provide the
+instrumentation that produces the scores `lcu.py` consumes.
 
 ## Audited systems
 
-The paper audits four latent channels spanning the taxonomy. Each lives in its
+We audit four latent channels spanning the taxonomy. Each lives in its
 own folder and is a fork of the corresponding upstream project plus the audit
 hooks we added.
 

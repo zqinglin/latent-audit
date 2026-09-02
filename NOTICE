@@ -1,6 +1,6 @@
 This repository audits four latent multi-agent communication systems. Each is a
 fork of the corresponding upstream project plus the diagnostic code we added for
-this submission. Model weights, datasets, and run outputs are not redistributed.
+this study. Model weights, datasets, and run outputs are not redistributed.
 
 Upstream projects and licenses
 ------------------------------
@@ -31,5 +31,5 @@ Code added by us (released under Apache License 2.0)
 * Audit drivers and configs: LatentMAS/scripts/* wrappers, SDE/*.sh and the SDE
   channel-utility sweep, C2C/audit_cfg/*, C2C/patch_think.py, C2C/mk_random_proj.py.
 
-This code has been anonymized for double-blind review: author names, affiliations,
-absolute paths, host names, and version-control history have been removed.
+Author-specific information (names, affiliations, absolute paths, host names, and
+version-control history) is not included in this release.
