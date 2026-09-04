@@ -1,5 +1,9 @@
 # Latent communication in multi-agent LLMs: a reproducible audit
 
+> **Paper:** *Lossless but Meaningless: A Diagnostic for Latent Communication in Multi-Agent LLMs* — arXiv link coming soon.
+
+![The promise of latent agent-to-agent communication versus what the channel actually carries: lossless is not meaningful.](assets/teaser.png)
+
 Multi-agent LLM systems increasingly let agents exchange information through
 *latent* channels — hidden states, KV-caches, or embeddings — instead of natural
 language, on the promise that this is a lossless and more efficient form of
@@ -20,6 +24,8 @@ useful information, and releases the code and diagnostics behind what we found.
 - **Text still buys the gains latent methods claim.** Plain natural-language
   communication yields genuine accuracy on hard tasks (at a compute cost), so the
   gap is not closed by going latent.
+
+![Latent-MAS is an expensive single agent: per-benchmark compute cost (bars) against per-task accuracy (markers) for the single agent, Latent-MAS, and Text-MAS across seven benchmarks and three models.](assets/efficiency.png)
 
 ## What's in this repository
 
