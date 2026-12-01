@@ -13,8 +13,6 @@ Ningyuan Liu<sup>1</sup> · Jin Jiang<sup>3</sup> · Keze Wang<sup>1,*</sup> · 
 <sup>3</sup> College of Information Technology, United Arab Emirates University<br>
 <sup>4</sup> Vast Intelligence Lab
 
-<sup>*</sup> Corresponding authors
-
 [LCU Core](LCU/README.md) · [Diagnostics](diagnostics/README.md) · [Reproduction](docs/reproduction.md)
 
 </div>
