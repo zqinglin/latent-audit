@@ -18,3 +18,11 @@ hf_cache/
 
 # OS
 .DS_Store
+
+# Local environments and generated files
+.env
+.env.*
+outputs/
+results/
+*.pt
+*.safetensors
