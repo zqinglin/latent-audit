@@ -5,8 +5,15 @@
 
 **AAAI 2027**
 
-Qinglin Zeng · Jusheng Zhang · Jiangqi Huang · Luozhang Xu  
-Ningyuan Liu · Jin Jiang · Wenhao Wang · Keze Wang
+Qinglin Zeng<sup>1</sup> · Jusheng Zhang<sup>1</sup> · Luozhang Xu<sup>1</sup> · Jiangqi Huang<sup>2</sup><br>
+Ningyuan Liu<sup>1</sup> · Jin Jiang<sup>3</sup> · Keze Wang<sup>1,*</sup> · Wenhao Wang<sup>4,*</sup>
+
+<sup>1</sup> School of Computer Science and Engineering, Sun Yat-sen University<br>
+<sup>2</sup> School of Artificial Intelligence, Sun Yat-sen University<br>
+<sup>3</sup> College of Information Technology, United Arab Emirates University<br>
+<sup>4</sup> Vast Intelligence Lab
+
+<sup>*</sup> Corresponding authors: [kezewang@gmail.com](mailto:kezewang@gmail.com) · [wangwenhao@vastilab.com](mailto:wangwenhao@vastilab.com)
 
 [LCU Core](LCU/README.md) · [Diagnostics](diagnostics/README.md) · [Reproduction](docs/reproduction.md)
 
