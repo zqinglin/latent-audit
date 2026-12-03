@@ -1,5 +1,0 @@
-model:
-  model_name: Qwen/Qwen2.5-7B-Instruct
-  generation_config: {do_sample: false, max_new_tokens: 64}
-output: {output_dir: audit_out/teacher7b_mmlu}
-eval: {dataset: mmlu-redux, gpu_ids: [8], answer_method: logits, use_cot: false, use_template: true, sample_interval: 1, limit: 50, math_grading_method: "comprehensive"}

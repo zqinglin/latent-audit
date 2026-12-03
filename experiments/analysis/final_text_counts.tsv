@@ -1,0 +1,9 @@
+group	seed	part	correct	total	source
+14B_text_aime2024	1	full	22	30	redo14b_bs1_results.tsv
+14B_text_aime2024	2	full	22	30	fill14b_text_results.tsv
+14B_text_aime2024	3	full	21	30	redo14b_bs1_results.tsv
+14B_text_gpqa	1	full	117	198	redo14b_bs1_results.tsv
+14B_text_gpqa	2	full	115	198	redo14b_bs1_results.tsv
+14B_text_gpqa	3	0_66	45	66	.shard/gpqa_s3_0_66.log
+14B_text_gpqa	3	66_132	24	66	.shard/gpqa_s3_66_132.log
+14B_text_gpqa	3	132_198	48	66	.shard/gpqa_s3_132_198.log

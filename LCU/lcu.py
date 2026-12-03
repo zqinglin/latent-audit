@@ -26,7 +26,9 @@ Verdict (Algorithm 1)
     inert    if |Delta| <= eps  and  sim >= tau  and  attn <~ |P|/L
                                    (placeholder contents, unread, no causal effect)
     fragile  if |Delta| >  eps  and  sign(Delta) flips across tasks/scales
-    useful   otherwise
+    useful   if Delta > eps without sign flips
+    harmful  if Delta < -eps without sign flips
+    inconclusive otherwise
 """
 from __future__ import annotations
 
@@ -111,7 +113,7 @@ def verdict(
     tau: float = 0.90,
     attn_margin: float = 1.0,
 ) -> str:
-    """Algorithm 1 verdict: 'inert', 'fragile', or 'useful'.
+    """Verdict: 'inert', 'fragile', 'useful', 'harmful', or 'inconclusive'.
 
     Parameters
     ----------
@@ -130,7 +132,11 @@ def verdict(
         return "inert"
     if abs(scores.delta) > eps and scores.sign_flips:
         return "fragile"
-    return "useful"
+    if scores.delta > eps:
+        return "useful"
+    if scores.delta < -eps:
+        return "harmful"
+    return "inconclusive"
 
 
 def lcu(
@@ -168,11 +174,18 @@ if __name__ == "__main__":
     # A trained channel whose sign(Delta) flips across tasks/scales -> FRAGILE.
     fragile = LCUScores(delta=0.06, sim=0.55, attn=0.15, uniform=0.012, sign_flips=True)
 
-    for name, s in [("latent handoff", inert), ("text handoff", useful), ("trained fusion", fragile)]:
+    harmful = LCUScores(delta=-0.50, sim=0.55, attn=0.15, uniform=0.012)
+    inconclusive = LCUScores(delta=0.00, sim=0.59, attn=0.01, uniform=0.03)
+
+    for name, s in [("latent handoff", inert), ("text handoff", useful),
+                    ("trained fusion", fragile), ("harmful channel", harmful),
+                    ("no gain", inconclusive)]:
         print(f"{name:16s} -> {verdict(s):8s}  (Delta={s.delta:+.2f}, sim={s.sim:.2f}, "
               f"attn={s.attn:.3f} vs uniform={s.uniform:.3f})")
 
     assert verdict(inert) == "inert"
     assert verdict(useful) == "useful"
     assert verdict(fragile) == "fragile"
-    print("OK: verdicts match the paper's taxonomy.")
+    assert verdict(harmful) == "harmful"
+    assert verdict(inconclusive) == "inconclusive"
+    print("OK: all five verdict branches pass.")

@@ -2,7 +2,7 @@
 FIX(2026-06-21): per-task scoring now MIRRORS methods/baseline.py EXACTLY
 (AIME -> int compare; gsm8k/gpqa/medqa/arc -> string compare). Generation path
 is identical to baseline (same prompt/prepare_chat_batch/generate_text_batch),
-so maj@1 reproduces the main-table baseline BY CONSTRUCTION. Added medqa/arc loaders.
+using the same scoring and generation helpers. Added medqa/arc loaders.
 Old buggy version (string-compare for AIME, no medqa loader) saved as .bug_20260621.
 """
 
@@ -20,7 +20,7 @@ from types import SimpleNamespace
 import torch
 from models import ModelWrapper
 from prompts import build_agent_messages_single_agent
-from utils import extract_gsm8k_answer, normalize_answer
+from utils import extract_gsm8k_answer, normalize_answer, set_seed
 from data import load_gsm8k, load_gpqa_diamond, load_aime2024, load_medqa, load_arc_challenge
 
 
@@ -47,6 +47,7 @@ def main():
     ap.add_argument("--generate_bs", type=int, default=16)
     ap.add_argument("--offset", type=int, default=0)
     a = ap.parse_args()
+    set_seed(a.seed)
     args = SimpleNamespace(model_name=a.model_name, device="cuda", method="baseline", task=a.task,
         latent_space_realign=False, use_vllm=False, use_second_HF_model=False, device2="cuda",
         max_new_tokens=a.max_new_tokens, temperature=a.temperature, top_p=a.top_p, seed=a.seed)

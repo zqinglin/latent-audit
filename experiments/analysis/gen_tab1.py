@@ -7,6 +7,8 @@ _REPO_ROOT = _RepoPath(__file__).resolve().parents[2]
 _repo_os.chdir(_REPO_ROOT)
 
 import statistics
+import csv
+from pathlib import Path
 def load(f):
     d={}
     for l in open(f):
@@ -16,9 +18,33 @@ def load(f):
     return d
 base=load("authorcfg_baseline_results.tsv"); text=load("authorcfg_text_results.tsv")
 lat=load("bs1_stack_results.tsv"); lat14=load("authorcfg_results.tsv")
-# override 14B text aime/gpqa with clean bs=1 values
-text["14B_text_aime2024"]=[0.7333,0.7333,0.70]
-text["14B_text_gpqa"]=[0.5909,0.5808]   # s3 pending (2-seed provisional)
+# Final bs=1 reruns. Aggregate shards within a seed before averaging seeds.
+def load_final_counts(path):
+    grouped = {}
+    seen = set()
+    with open(path, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            key = (row["group"], int(row["seed"]))
+            identity = (*key, row["part"])
+            if identity in seen:
+                raise ValueError(f"Duplicate final result: {identity}")
+            seen.add(identity)
+            correct, total = int(row["correct"]), int(row["total"])
+            if not 0 <= correct <= total or total <= 0:
+                raise ValueError(f"Invalid counts: {identity}")
+            counts = grouped.setdefault(key, [0, 0])
+            counts[0] += correct
+            counts[1] += total
+    result = {}
+    for (group, seed), (correct, total) in sorted(grouped.items()):
+        result.setdefault(group, {})[seed] = correct / total
+    for group, seeds in result.items():
+        if set(seeds) != {1, 2, 3}:
+            raise ValueError(f"Expected seeds 1, 2, 3 for {group}")
+    return {group: [seeds[s] for s in (1, 2, 3)] for group, seeds in result.items()}
+
+text.update(load_final_counts(Path(__file__).with_name("final_text_counts.tsv")))
+# Use population standard deviation (ddof=0) and round only for display.
 TASKS=[("GPQA","gpqa"),("GSM8K","gsm8k"),("MBPP+","mbppplus"),("AIME24","aime2024"),
        ("ARC-C","arc_challenge"),("HumanEval+","humanevalplus"),("MedQA","medqa")]
 MODELS=["4B","14B","DS"]
