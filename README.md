@@ -6,7 +6,7 @@
 **AAAI 2027**
 
 Qinglin Zeng<sup>1</sup> · Jusheng Zhang<sup>1</sup> · Luozhang Xu<sup>1</sup> · Jiangqi Huang<sup>2</sup><br>
-Ningyuan Liu<sup>1</sup> · Jin Jiang<sup>3</sup> · Keze Wang<sup>1,*</sup> · Wenhao Wang<sup>4,*</sup>
+Ningyuan Liu<sup>1</sup> · Jin Jiang<sup>3</sup> · Wenhao Wang<sup>4,*</sup> · Keze Wang<sup>1,*</sup>
 
 <sup>1</sup> School of Computer Science and Engineering, Sun Yat-sen University<br>
 <sup>2</sup> School of Artificial Intelligence, Sun Yat-sen University<br>
